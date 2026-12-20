@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Depth Wizard: Tier A scene</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1d1b22; color: #eee; font: 14px/1.4 system-ui, sans-serif; }
+  #view { position: fixed; inset: 0; }
+  #panel { position: fixed; top: 12px; left: 12px; max-width: 360px; background: #000a; padding: 10px 12px; border-radius: 8px; }
+  #panel h1 { font-size: 15px; margin: 0 0 6px; }
+  #panel table { border-collapse: collapse; width: 100%; font-size: 12px; }
+  #panel td, #panel th { padding: 2px 4px; text-align: right; }
+  #panel td:first-child, #panel th:first-child { text-align: left; }
+  .badge { display: inline-block; font-size: 11px; padding: 1px 6px; margin: 2px 2px 0 0; border-radius: 9px; background: #3a3646; }
+</style>
+</head>
+<body>
+<div id="view"></div>
+<div id="panel" aria-live="polite"><h1>Tier A scene</h1><div id="info">Loading…</div></div>
+<script type="module" src="/src/tiles-view.js"></script>
+</body>
+</html>
