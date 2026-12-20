@@ -23,6 +23,7 @@ from backend.api.generation_routes import router as generation_router
 from backend.api.input_routes import router as input_router
 from backend.api.library_routes import router as library_router
 from backend.api.routes import router
+from backend.api.tier_a_routes import router as tier_a_router
 from backend.storage.library_store import PrivateLibraryDisabled
 
 # DW2_NO_DOTENV=1 (the desktop app): python-dotenv searches upward from this file's
@@ -73,6 +74,7 @@ app.include_router(input_router)
 app.include_router(facts_router)
 app.include_router(depth_router)
 app.include_router(generation_router)
+app.include_router(tier_a_router)
 
 
 @app.get("/health")
