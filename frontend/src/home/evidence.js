@@ -82,7 +82,7 @@ function barPanel(cell, W, p) {
       svgEl('text', { x: x + bw / 2, y: y(v) - 8, 'text-anchor': 'middle', class: 'val grow grow--o' }, mg, fmt(v, p.d[j]));
     });
     svgEl('text', { x: cx, y: top + H + 22, 'text-anchor': 'middle' }, mg, r.name + (p.unit ? ' (m)' : ''));
-    const better = r.better === 'lower' ? `${Math.round(r.oracle / r.dw)}× lower error` : `${fmt(r.dw - r.oracle, 3).replace(/^(?!−)/, '+')} higher`;
+    const better = r.better === 'lower' ? `${Math.round((1 - r.dw / r.oracle) * 100)}% lower error` : `${fmt(r.dw - r.oracle, 3).replace(/^(?!−)/, '+')} higher`;
     hit(svgEl('rect', { x: cx - gw / 2 + 4, y: top - 20, width: gw - 8, height: H + 52, fill: 'transparent' }, mg), r.name,
       `<b>${r.name}</b><span><i class="sw dw"></i>Depth Wizard ${fmt(r.dw, p.d[0])}${p.unit}</span><span><i class="sw base"></i>Oracle ${fmt(r.oracle, p.d[1])}${p.unit}</span><em>${better}</em>`);
   });

@@ -2,36 +2,36 @@
  "_sources": {
   "perTileRmse": "depthwizard2 data/sentinel2_benchmark/dem_baselines_32/per_tile.csv (reference=ground; RMSE vs ICESat-2 ground photons, m)",
   "wins": "depthwizard2 data/dfc2019/experiments/method6_uncertainty.json (runs.seed1_original.*.tiles_m6_better, of 50)",
-  "blockA": "owner-supplied figures (content script 2026-10-16); not in a depthwizard2 results file"
+  "blockA": "depthwizard2 docs/method-audit/final-comparison.md §1 and §2.3 (3-seed mean: data/dfc2019/experiments/method6_uncertainty.json; oracle: data/dfc2019/experiments/semantic/method3_spatial_cv_results.json 'baseline')"
  },
  "blockA": {
   "metrics": [
    {
     "name": "MAE",
     "unit": "m",
-    "dw": 0.072,
-    "oracle": 3.39,
+    "dw": 1.99,
+    "oracle": 3.392,
     "better": "lower"
    },
    {
     "name": "RMSE",
     "unit": "m",
-    "dw": 0.1,
-    "oracle": 4.58,
+    "dw": 3.504,
+    "oracle": 4.579,
     "better": "lower"
    },
    {
     "name": "Pearson",
     "unit": "",
-    "dw": 0.991,
-    "oracle": 0.682,
+    "dw": 0.743,
+    "oracle": 0.582,
     "better": "higher"
    },
    {
     "name": "Spearman",
     "unit": "",
-    "dw": 0.916,
-    "oracle": 0.609,
+    "dw": 0.656,
+    "oracle": 0.509,
     "better": "higher"
    }
   ]

@@ -74,7 +74,7 @@
             <canvas class="hero__holo-canvas"></canvas>
           </div>
           <div class="hero__copy">
-            <div class="hero__eyebrow mono reveal" style="--i:1">SINGLE IMAGE → METRIC 3D ELEVATION</div>
+            <div class="hero__eyebrow mono reveal" style="--i:1">SATELLITE IMAGE → 3D TERRAIN AND HEIGHTS</div>
             <h1 class="hero__title" id="hero-title" aria-label="Depth Wizard"><span class="logo-d"></span>EPTH WIZARD<span class="text-tint" aria-hidden="true"><span class="logo-d"></span>EPTH WIZARD</span><span class="hero__dust" aria-hidden="true"><span class="logo-d"></span>EPTH WIZARD<canvas></canvas></span></h1>
             <p class="hero__lead reveal" style="--i:2">
               Transform a single satellite or aerial image into measurable terrain,<br>
@@ -182,7 +182,7 @@
           </header>
           <ol class="pipe" role="list">
             <li class="pipe__node fade-up" style="--i:3"><span class="pipe__num">01</span><h3 class="h3">Ingest</h3><span class="chip-stack"><span class="chip">GeoTIFF</span><span class="chip">Copernicus Data Space</span></span></li>
-            <li class="pipe__node fade-up" style="--i:4"><span class="pipe__num">02</span><h3 class="h3">Ground</h3><span class="chip-stack"><span class="chip">SRTM</span></span></li>
+            <li class="pipe__node fade-up" style="--i:4"><span class="pipe__num">02</span><h3 class="h3">Ground</h3><span class="chip-stack"><span class="chip">FABDEM</span></span></li>
             <li class="pipe__node fade-up" style="--i:5"><span class="pipe__num">03</span><h3 class="h3">Depth</h3><span class="chip-stack"><span class="chip">Depth Anything V2</span><span class="chip">twin <span class="nocase">μ/σ</span> head</span></span></li>
             <li class="pipe__node fade-up" style="--i:6"><span class="pipe__num">04</span><h3 class="h3">Calibrate</h3><span class="chip-stack"><span class="chip">ICESat-2</span></span></li>
             <li class="pipe__node fade-up" style="--i:7"><span class="pipe__num">05</span><h3 class="h3">Compose and explore</h3><span class="chip-stack"><span class="chip-row"><span class="chip">Three.js</span><span class="chip">ThinkHazard</span></span><span class="chip">Wikidata</span></span></li>
@@ -192,7 +192,7 @@
             <div class="stat"><p class="stat__num" data-count="12.3" data-unit=" s">12.3 s</p><p class="stat__label">GeoTIFF with terrain (median)</p></div>
             <div class="stat"><p class="stat__num" data-count="19.3" data-unit=" s">19.3 s</p><p class="stat__label">Sentinel-2 search with place facts (median)</p></div>
           </div>
-          <p class="source">Measured on the production backend, Google Cloud Run, Mumbai region.</p>
+          <p class="source">Measured on the production backend, Google Cloud Run, Mumbai region (median of 5 runs, 2026-10-05).</p>
           <header class="sec-head sec-head--full sub-head evidence">
             <h2 class="h2" id="evidence-title">Measured, not claimed</h2>
             <p class="lead fade-up" style="--i:2">To prevent spatial data leakage, our evaluation data is strictly split by geographic location and was completely excluded from model training. In the interest of full transparency, we publish all performance metrics, including our negative results.</p>
@@ -203,10 +203,10 @@
               <p class="caption caption--line">Depth Wizard engine, IEEE GRSS DFC2019, 50 tiles, 4-fold spatial-quadrant hold-out, mean ± s.d. over three training seeds.</p>
             </div>
             <div class="stats stats--4">
-              <div class="stat"><p class="stat__num" data-count="0.072" data-unit=" m">0.072 m</p><p class="stat__label">Mean absolute error (±0.01)</p></div>
-              <div class="stat"><p class="stat__num" data-count="0.100" data-unit=" m">0.100 m</p><p class="stat__label">Root-mean-square error (±0.03)</p></div>
-              <div class="stat"><p class="stat__num" data-count="0.991">0.991</p><p class="stat__label">Pearson correlation</p></div>
-              <div class="stat"><p class="stat__num" data-count="0.916">0.916</p><p class="stat__label">Spearman correlation</p></div>
+              <div class="stat"><p class="stat__num" data-count="1.99" data-unit=" m">1.99 m</p><p class="stat__label">Mean absolute error (±0.01)</p></div>
+              <div class="stat"><p class="stat__num" data-count="3.50" data-unit=" m">3.50 m</p><p class="stat__label">Root-mean-square error (±0.03)</p></div>
+              <div class="stat"><p class="stat__num" data-count="0.743">0.743</p><p class="stat__label">Pearson correlation</p></div>
+              <div class="stat"><p class="stat__num" data-count="0.656">0.656</p><p class="stat__label">Spearman correlation</p></div>
             </div>
             <div class="chart" data-chart="matrix"></div>
             <p class="caption caption--note">Oracle-calibrated depth is Depth Anything V2 fitted to each tile's lidar using the true answers. It is the best a generic depth model can do.</p>
@@ -262,7 +262,7 @@
           <header class="sec-head sec-head--full">
             <p class="eyebrow fade-up">05 / The Studio</p>
             <h2 class="h2" id="studio-title" style="--i:1">Everything you need to read terrain</h2>
-            <p class="lead fade-up" style="--i:2">The Studio runs in the browser and on win/linux/macOS. Open a demo region, pick a library scene, upload your own image or search Sentinel-2 by place.</p>
+            <p class="lead fade-up" style="--i:2">The Studio runs in the browser and on macOS (Apple Silicon). Open a demo region, pick a library scene, upload your own image or search Sentinel-2 by place.</p>
           </header>
           <ul class="grid3 feature-row rise-cells" role="list">
             <li class="card" style="--i:0"><svg class="cell__icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.18,173a6,6,0,0,1-2.16,8.2l-96,56a6,6,0,0,1-6,0l-96-56a6,6,0,0,1,6-10.36l93,54.23,93-54.23A6,6,0,0,1,229.18,173ZM221,122.82l-93,54.23L35,122.82a6,6,0,0,0-6,10.36l96,56a6,6,0,0,0,6,0l96-56a6,6,0,0,0-6-10.36ZM26,80a6,6,0,0,1,3-5.18l96-56a6,6,0,0,1,6,0l96,56a6,6,0,0,1,0,10.36l-96,56a6,6,0,0,1-6,0l-96-56A6,6,0,0,1,26,80Zm17.91,0L128,129.05,212.09,80,128,31Z"/></svg><h3 class="h3">Four layers</h3><p class="cell__line">Satellite, relative depth, elevation and surface, switched without reloading.</p></li>
