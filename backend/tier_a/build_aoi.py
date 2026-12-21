@@ -101,17 +101,19 @@ def group_median(lab, vals, nlab):
 
 
 def extrude(blds, z0):
-    """LoD1 prisms (roof + walls, no floor), z-up local metres -> (verts float32, faces uint32). Rings are CCW
-    (orient_polygons). Convex rings of one vertex count go through one vectorised fan; concave ones through earcut."""
+    """LoD1 prisms (roof + walls, no floor), z-up local metres -> (verts float32, faces uint32, code float32). Rings are CCW
+    (orient_polygons). Convex rings of one vertex count go through one vectorised fan; concave ones through earcut.
+    code per vertex: -(i+1) on the base, +(i+1) on the roof of blds[i] (the viewer's annual slider moves roofs)."""
     import mapbox_earcut as earcut
     groups = {}
-    for b in blds:
+    for bi, b in enumerate(blds):
         ring = np.asarray(b["geom"].exterior.coords)[:-1]
         if len(ring) >= 3:
-            groups.setdefault(len(ring), []).append((ring, b["z"] - z0, b["h"]))
-    V, F, off = [], [], 0
+            groups.setdefault(len(ring), []).append((ring, b["z"] - z0, b["h"], bi))
+    V, F, Cd, off = [], [], [], 0
     for m, items in groups.items():
         R = np.stack([it[0] for it in items]); zb = np.array([it[1] for it in items]); h = np.array([it[2] for it in items])
+        ids = np.array([it[3] for it in items]) + 1.0
         e = np.roll(R, -1, 1) - R; e2 = np.roll(e, -1, 1)
         convex = ((e[..., 0] * e2[..., 1] - e[..., 1] * e2[..., 0]) >= -1e-9).all(1)
         q = np.arange(m); q1 = (q + 1) % m
@@ -124,6 +126,7 @@ def extrude(blds, z0):
             verts = np.concatenate([np.dstack([Rs, np.repeat(zbs[:, None], m, 1)]),
                                     np.dstack([Rs, np.repeat(zts[:, None], m, 1)])], 1)  # (k, 2m, 3)
             V.append(verts.reshape(-1, 3))
+            Cd.append(np.concatenate([-np.repeat(ids[sel][:, None], m, 1), np.repeat(ids[sel][:, None], m, 1)], 1).ravel())
             if fan:
                 tmpl = np.r_[walls, np.c_[np.zeros(m - 2, int), np.arange(1, m - 1), np.arange(2, m)] + m]
                 F.append((tmpl[None] + (off + 2 * m * np.arange(k))[:, None, None]).reshape(-1, 3))
@@ -133,8 +136,8 @@ def extrude(blds, z0):
                     F.append(np.r_[walls, tri + m] + off + 2 * m * i)
             off += 2 * m * k
     if not V:
-        return np.zeros((0, 3), np.float32), np.zeros((0, 3), np.uint32)
-    return np.concatenate(V).astype(np.float32), np.concatenate(F).astype(np.uint32)
+        return np.zeros((0, 3), np.float32), np.zeros((0, 3), np.uint32), np.zeros(0, np.float32)
+    return np.concatenate(V).astype(np.float32), np.concatenate(F).astype(np.uint32), np.concatenate(Cd).astype(np.float32)
 
 
 def glb_tiles(blds, dtm, west, north, res, half, lat, lon, out, tile_m=1000):
@@ -180,7 +183,8 @@ def glb_tiles(blds, dtm, west, north, res, half, lat, lon, out, tile_m=1000):
             terr.visual.face_colors = [150, 140, 120, 255]
             meshes.append(terr)
             hmax = float(zz.max())
-            bv, bf = extrude(by_tile.get((ti, tj), []), z0)
+            tb = by_tile.get((ti, tj), [])
+            bv, bf, bc = extrude(tb, z0)
             if len(bv):
                 m = trimesh.Trimesh(bv, bf, process=False)
                 m.visual.face_colors = [225, 225, 230, 255]
@@ -188,7 +192,11 @@ def glb_tiles(blds, dtm, west, north, res, half, lat, lon, out, tile_m=1000):
                 hmax = max(hmax, float(bv[:, 2].max()))
             scene = trimesh.util.concatenate(meshes)
             scene.vertices = scene.vertices[:, [0, 2, 1]] * [1, 1, -1]  # z-up ENU -> glTF y-up
+            scene.vertex_attributes["_bid"] = np.r_[np.zeros(len(v), np.float32), bc]  # terrain 0, then buildings
             name = f"t_{ti}_{tj}.glb"
+            (out / f"t_{ti}_{tj}.years.json").write_text(json.dumps({  # per-year heights for the annual slider
+                "years": YEARS, "base": [round(b["z"] - z0, 2) for b in tb],
+                "h": [[b["hy"][y] for y in YEARS] for b in tb], "h_shown": [b["h"] for b in tb]}))
             scene.export(out / name)
             zmin = float(zz.min())
             cxm, cym, czm = x0 + step / 2, y0 + step / 2, (zmin + hmax) / 2
